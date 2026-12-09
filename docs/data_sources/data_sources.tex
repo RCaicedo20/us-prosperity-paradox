@@ -1,0 +1,266 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% Shared visual identity for all reports in The Prosperity Paradox.
+\input{../report_style.tex}
+% Reuse the existing, unmodified repository bibliography.
+\addbibresource{../references.bib}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\ProsperityCover
+  {Data Sources \& Provenance}
+  {Dataset inventory, variable specifications, and acquisition log}
+  {DS--01 \textbullet{} Technical research documentation}
+  {2024-centered cross-sectional study}
+  {9 December 2026}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Purpose and dataset scope}
+\emph{The Prosperity Paradox} examines whether greater economic production and higher earnings across U.S. states correspond to stronger purchasing power and material living conditions. This document records the \textbf{17 source datasets} selected for the research, the variables to retain, the original acquisition records, and planned data integration checks. It is an inventory of acquired sources, \emph{not} a statistical analysis or a certification that every downloaded file has passed validation.
+
+\begin{ProjectNote}
+\textbf{Reference design.} The intended geographical coverage is the \textbf{50 U.S. states} (excluding the District of Columbia, national aggregates, and territories). The analysis is \textbf{centered on 2024}; not every data series uses the same reference interval. In particular, food insecurity is a pooled \textbf{2022--2024} estimate, school finance covers \textbf{fiscal year 2024}, and public-school staffing covers \textbf{school year 2023--24}. These periods will be preserved as metadata in the data pipeline.
+\end{ProjectNote}
+
+\begin{tabularx}{\textwidth}{@{}P{34mm}P{29mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Research domain} & \textbf{Source files} & \textbf{Analytical role}\\
+\midrule
+Economic prosperity & 5 & Production, population, wages, household income, productivity.\\
+Affordability & 4 & Regional prices, rental costs, renter income, rental cost burden.\\
+Decent living standards & 8 & Nutrition, income distribution, healthcare financial access, educational resources and achievement.\\
+\midrule
+\textbf{Total} & \textbf{17} & Sources as recorded in the supplied acquisition log.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Local organization and preservation policy}
+Original downloads reside under \path{data/raw/}, partitioned by analytical domain. The documentation preserves filenames \emph{as listed in the repository tree}, including capitalization. The current policy is to keep raw data out of Git and document how to obtain them. Cleaned state-level tables may later be versioned separately if source-reuse conditions permit. The data-processing code should preserve the original downloads unchanged.
+
+\begin{ProjectNote}
+\textbf{Source of metadata.} Variable definitions, release dates, selected fields, download dates, and original download identifiers below are transcribed from the supplied \emph{Variables.pdf} and \path{references.bib}. File paths are based on the provided repository tree. Actual data values, file headers, state coverage, and checksums have \textbf{not yet been verified} against the raw files in this documentation step.
+\end{ProjectNote}
+
+\section{Economic prosperity}
+The first domain describes economic output, the size of the resident population, worker pay, typical household income, and changes in labor productivity.
+
+\subsection{Variable dictionary}
+\small
+\begin{tabularx}{\textwidth}{@{}P{44mm}P{40mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Analysis variable} & \textbf{Source / field} & \textbf{Definition and units}\\
+\midrule
+\texttt{gdp\_usd} & BEA SAGDP1 & Current-dollar state GDP (2024). Source is expressed in millions of U.S. dollars; convert to dollars before use.\\
+\texttt{population} & BEA SAINC1 & Resident population, persons (2024).\\
+\texttt{gdp\_per\_capita} & Derived from SAGDP1 and SAINC1 & Nominal GDP divided by resident population, USD per person; \emph{not} personal income.\\
+\texttt{median\_hourly\_wage} & BLS OEWS; \texttt{OCC\_CODE = 00-0000}, \texttt{H\_MEDIAN} & Median hourly wage for All Occupations, May 2024, USD/hour; OEWS-covered employment.\\
+\texttt{median\_household\_income} & ACS B19013; \texttt{B19013\_001E} & Median annual household income in 2024 inflation-adjusted USD; retain margin of error \texttt{B19013\_001M}.\\
+\texttt{labor\_productivity} & BLS state productivity workbook & State private-nonfarm labor-productivity measures for 2024. The precise series and units must be selected after workbook inspection.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{ProjectNote}
+\textbf{Interpretation warning.} A state productivity \emph{index} measures change relative to a base period; differences in state index levels do not establish differences in absolute output per hour. GDP per capita is a different construct. This is a pending methodological decision, not a resolved state-productivity ranking.
+\end{ProjectNote}
+
+\subsection{Acquisition and provenance}
+\small
+\begin{longtable}{@{}P{11mm}P{32mm}P{20mm}P{35mm}P{40mm}@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local filename}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local filename}\\
+\midrule
+\endhead
+EP01 & BEA state GDP & 2024\newline 08 Dec 2026 & Table & \path{SAGDP1.csv}\\
+EP02 & BEA state population & 2024\newline 09 Dec 2026 & Table & \path{SAINC1.csv}\\
+EP03 & BLS OEWS wages & May 2024\newline 09 Dec 2026 & \texttt{oesm24st} & BLS Occupational employment and wage statistics.xlsx\\
+EP04 & ACS household income & 2024\newline 09 Dec 2026 & \path{ACSDT1Y2024.B19013-2026-12-09T123108} & \path{B19013.csv}\\
+EP05 & BLS labor productivity & 2024\newline 09 Dec 2026 & \path{labor-productivity-by-state-and-region} & \path{labor-productivity-by-state-and-region.xlsx}\\
+\bottomrule
+\end{longtable}
+\normalsize
+\textbf{Location:} \path{data/raw/economic-prosperity-data/}. All five entries were marked \emph{Downloaded} in the supplied acquisition log. The source PDF notes that the BLS workbook may contain revised historical estimates; retain its downloaded version and identify the selected series.
+
+\textbf{Reference index:} EP01 \parencite{bea_gdp_2024}; EP02 \parencite{bea_population_2024}; EP03 \parencite{bls_wages_2024}; EP04 \parencite{census_income_2024}; EP05 \parencite{bls_productivity_2024}.
+
+\section{Affordability}
+These sources document regional price differences, rental costs, renter-household resources, and rental cost burden. They do \emph{not} constitute a household-specific living-wage benchmark.
+
+\subsection{Variable dictionary}
+\small
+\begin{tabularx}{\textwidth}{@{}P{44mm}P{37mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Analysis variable} & \textbf{Source / field} & \textbf{Definition and units}\\
+\midrule
+\texttt{regional\_price\_parity} & BEA SARPP; All Items & 2024 regional price-level index; U.S. national price level = 100.\\
+\texttt{rent\_burden\_pct} & ACS B25070; categories \texttt{007E--010E} & Share of renter-occupied households with computed rent burden spending at least 30\% of household income on gross rent.\\
+\texttt{median\_gross\_rent} & ACS B25064; \texttt{B25064\_001E} & Median monthly gross rent, USD, including applicable utilities; retain MOE \texttt{001M}.\\
+\texttt{median\_renter\_income} & ACS B25119; \texttt{B25119\_003E} & Median annual household income among renter-occupied units, 2024 inflation-adjusted USD; retain MOE \texttt{003M}.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{ProjectNote}
+\textbf{Planned derivation:} Using the ACS B25070 categories, calculate
+\[\text{Rent burden (\%)}=100\times
+\frac{N_{30-34.9}+N_{35-39.9}+N_{40-49.9}+N_{50+}}{N_{\mathrm{total}}-N_{\mathrm{not\ computed}}}.\]
+The numerator corresponds to codes \texttt{B25070\_007E} through \texttt{B25070\_010E}; the denominator is \texttt{B25070\_001E} minus \texttt{B25070\_011E}. Exclude the \emph{not computed} category. A ratio of median gross rent to median renter income is \emph{not} the observed median household's rent burden.
+\end{ProjectNote}
+
+\subsection{Acquisition and provenance}
+\small
+\begin{longtable}{@{}P{11mm}P{36mm}P{20mm}P{43mm}P{28mm}@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local file}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local file}\\
+\midrule
+\endhead
+AF01 & BEA RPP & 2024\newline 09 Dec 2026 & Table & \path{SARPP.csv}\\
+AF02 & ACS rental burden & 2024\newline 09 Dec 2026 & \path{ACSDT1Y2024.B25070-2026-12-09T125354} & \path{B25070.csv}\\
+AF03 & ACS gross rent & 2024\newline 09 Dec 2026 & \path{ACSDT1Y2024.B25064-2026-12-09T125428} & \path{B25064.csv}\\
+AF04 & ACS renter income & 2024\newline 09 Dec 2026 & \path{ACSDT1Y2024.B25119-2026-12-09T125455} & \path{B25119.csv}\\
+\bottomrule
+\end{longtable}
+\normalsize
+\textbf{Location:} \path{data/raw/affordability-data/}. All four entries were marked \emph{Downloaded}. In subsequent analysis, any price adjustment using RPP must be interpreted as a \emph{relative regional price comparison}, not as a full intertemporal inflation adjustment.
+
+\textbf{Reference index:} AF01 \parencite{bea_rpp_2024}; AF02 \parencite{census_housing_burden_2024}; AF03 \parencite{census_gross_rent_2024}; AF04 \parencite{census_renter_income_2024}.
+
+\section{Decent living standards: selected material dimensions}
+The framework is operationalized through selected \emph{proxies}, not a complete or officially validated Decent Living Standards index. The indicators cover nutrition, income distribution, healthcare financial protection, and public educational resources and learning outcomes. Housing burden is already collected under affordability and will be \textbf{reused, not separately downloaded or duplicated}.
+
+\subsection{Nutrition and income distribution}
+\small
+\begin{tabularx}{\textwidth}{@{}P{45mm}P{36mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Analysis variable} & \textbf{Source} & \textbf{Definition and interpretation}\\
+\midrule
+\texttt{food\_insecurity\_pct} & USDA ERS & State percentage of households experiencing food insecurity, pooled 2022--2024; lower indicates less reported food insecurity.\\
+\texttt{gini\_coefficient} & ACS B19083, \texttt{B19083\_001E} & Gini index of household income inequality (0--1); retain MOE \texttt{B19083\_001M}. Greater values indicate more uneven household income distribution, not higher or lower average income.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Healthcare financial access}
+\small
+\begin{tabularx}{\textwidth}{@{}P{44mm}P{40mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Analysis variable} & \textbf{Source / field} & \textbf{Definition and interpretation}\\
+\midrule
+\path{insurance_burden_single_pct} & Commonwealth Fund; Appendix Table 1A & Employee premium contributions plus deductibles as a percentage of corresponding median household income, single coverage, 2024.\\
+\path{insurance_burden_family_pct} & Commonwealth Fund; Appendix Table 1B & Equivalent estimate for family employer-sponsored coverage, 2024. These are insurance \emph{coverage types}, not universal household compositions.\\
+\texttt{uninsured\_rate\_pct} & ACS S2701; \texttt{S2701\_C05\_001E} & Uninsured percentage of civilian noninstitutionalized population (2024); retain MOE \texttt{S2701\_C05\_001M}.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{ProjectNote}
+\textbf{Scope of the health indicators.} An uninsured rate describes coverage gaps; it does not directly measure healthcare quality, provider capacity or treatment outcomes. The Commonwealth Fund estimates capture \emph{employer-sponsored plan premiums and deductibles relative to income}, not all medical expenditures or the actual risk of bankruptcy. A combined healthcare score, if adopted, requires separately documented transformations and weights.
+\end{ProjectNote}
+
+\subsection{Education resources and student outcomes}
+\small
+\begin{tabularx}{\textwidth}{@{}P{45mm}P{36mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Analysis variable} & \textbf{Source} & \textbf{Definition and interpretation}\\
+\midrule
+\texttt{spending\_per\_pupil\_usd} & Census School Finances & State current public elementary--secondary expenditure per pupil, fiscal year 2024, USD. A resource measure, not a direct measure of achievement.\\
+\texttt{student\_enrollment} & NCES CCD & Public school student membership, school year 2023--24; contextual denominator.\\
+\texttt{pupil\_teacher\_ratio} & NCES CCD & Enrolled pupils relative to full-time-equivalent teachers; not literal classroom size or building capacity.\\
+\texttt{naep\_math\_score} & NCES NAEP & Mean Grade 8 mathematics scale score for all students, 2024 assessment.\\
+\texttt{naep\_reading\_score} & NCES NAEP & Mean Grade 8 reading scale score for all students, 2024 assessment.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{ProjectNote}
+\textbf{Future composite indicators.} The education and healthcare dimensions may later be summarized in separate derived scores for the dashboard. No weights, scaling method, or 0--100 score has been selected at the acquisition stage. Preserve all component variables so that any eventual index is auditable and sensitivity-tested.
+\end{ProjectNote}
+
+\subsection{Acquisition and provenance}
+\small
+\begin{longtable}{@{}P{11mm}P{33mm}P{20mm}P{45mm}P{29mm}@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local file}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{ProsperityPale}\textbf{ID} & \textbf{Dataset / citation} & \textbf{Period; obtained} & \textbf{Recorded original filename / ID} & \textbf{Local file}\\
+\midrule
+\endhead
+DL01 & USDA food insecurity & 2022--24\newline 09 Dec 2026 & \texttt{map-data} & \path{food_insecurity_2022_2024.xlsx}\\
+DL02 & ACS income inequality & 2024\newline 09 Dec 2026 & \path{ACSDT1Y2024.B19083-2026-12-09T205729} & \path{gini_2024.csv}\\
+DL03 & Commonwealth Fund coverage costs & 2024\newline 09 Dec 2026 & \path{Kolb_2026_US_premiums_Appendix_Tables} & \path{healtcare_affordability_2024.pdf}\\
+DL04 & ACS uninsured & 2024\newline 09 Dec 2026 & \path{ACSST1Y2024.S2701-2026-12-09T204104} & \path{uninsured_2024.csv}\\
+DL05 & Census school finance & FY 2024\newline 09 Dec 2026 & \texttt{elsec24\_sumtables} & \path{school_finances_2024.xlsx}\\
+DL06 & NCES school staffing & SY 2023--24\newline 09 Dec 2026 & \texttt{202324\_summary\_2} & \path{school_staffing_2024.xlsx}\\
+DL07 & NAEP Grade 8 math & 2024\newline 09 Dec 2026 & \texttt{NDECoreExcel\_}\newline \texttt{Mathematics, Grade 8,}\newline \texttt{All students\_}\newline \texttt{20261209194612} & \path{naep_math_2024.Xls}\\
+DL08 & NAEP Grade 8 reading & 2024\newline 09 Dec 2026 & \texttt{NDECoreExcel\_}\newline \texttt{Reading, Grade 8,}\newline \texttt{All students\_}\newline \texttt{20261209194848} & \path{naep_reading_2024.Xls}\\
+\bottomrule
+\end{longtable}
+\normalsize
+\textbf{Local directories:} \path{data/raw/decent-living-standards/} (nutrition and inequality), \path{access-to-education/} (four education files), and \path{access-to-health/} (two health files). All eight records were marked \emph{Downloaded}. The two NAEP filenames have an uppercase \path{.Xls} extension in the provided tree; on Linux, preserve and reference the exact case.
+
+\textbf{Reference index:} DL01 \parencite{usda_food_insecurity_2024}; DL02 \parencite{census_gini_2024}; DL03 \parencite{commonwealth_health_costs_2024}; DL04 \parencite{census_uninsured_2024}; DL05 \parencite{census_school_spending_2024}; DL06 \parencite{nces_school_staffing_2024}; DL07 \parencite{nces_naep_math_2024}; DL08 \parencite{nces_naep_reading_2024}.
+
+\section{Source release notes}
+Dates and source comments below are transcribed from the supplied reference sheet rather than independently reverified during report generation.
+\begin{itemize}
+  \item \textbf{BLS wage estimates:} May 2024 OEWS; source sheet gives the original release as 2 April 2025.
+  \item \textbf{ACS data:} 2024 1-year tables B19013, B25070, B25064, B25119, B19083 and S2701; source sheet records 11 September 2025 as the initial release date.
+  \item \textbf{BEA RPP:} 2024 All Items; source sheet records an original release of 19 February 2026 and a download on 9 December 2026.
+  \item \textbf{BLS productivity:} source sheet identifies a 28 May 2026 update. Verify the workbook series and vintage before any cross-state interpretation.
+  \item \textbf{USDA food insecurity:} pooled estimates for 2022--2024; the supplied log records a supporting report dated 30 December 2025.
+  \item \textbf{Commonwealth Fund:} article and appendix published 11 February 2026, reporting 2024 estimates.
+  \item \textbf{Census public school finance:} fiscal year 2024 data; source sheet records release on 7 May 2026.
+  \item \textbf{NCES CCD:} school year 2023--24; publication date was not independently established in the source sheet.
+  \item \textbf{NAEP:} 2024 Grade 8 math and reading assessments; source sheet records release on 29 January 2025.
+\end{itemize}
+
+\section{Data integration and validation plan}
+\subsection{Keys and expected output tables}
+The analysis will standardize U.S. state identifiers to a consistent \texttt{state\_fips} (two-character code) and \texttt{state\_name}. Some source downloads may supply names or state abbreviations rather than FIPS; these require an explicit mapping. We will not assume source files already share a common key.
+
+\begin{tabularx}{\textwidth}{@{}P{49mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Planned processed artifact} & \textbf{Purpose}\\
+\midrule
+\path{economic_metrics_2024.csv} & Economic output, population, income and productivity-related fields.\\
+\path{affordability_metrics_2024.csv} & Regional price parity and rental affordability variables.\\
+\path{dls_metrics_2024.csv} & Selected nutrition, inequality, education and healthcare variables; any eventual composite indicators documented separately.\\
+\path{state_metrics_2024.csv} & Final analysis-ready state-level join of the three domains, retaining input components as needed.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Required checks before statistical analysis}
+\begin{enumerate}
+  \item Inspect each file's actual column names, data types, units, coverage and version; preserve the originals.
+  \item Exclude national totals, the District of Columbia, territories, and any non-state aggregates for the \emph{main 50-state comparison}.
+  \item Validate the state crosswalk and confirm exactly 50 unique state keys in each required final table; report any missing states rather than imputing silently.
+  \item Preserve source reference periods, including SY 2023--24, FY 2024 and the USDA pooled period; do not relabel all observations as a uniform calendar-year measurement.
+  \item Retain ACS estimates and margins of error where provided; do not compare small differences as if the estimates were exact.
+  \item Verify variable direction, missingness, outliers, and aggregation rules \emph{before} normalizing or combining education and health indicators.
+  \item Record the actual file hashes, transformations, and licences/reuse terms before publicly distributing any processed dataset.
+\end{enumerate}
+
+\subsection{Interpretation boundaries}
+GDP per capita, average productivity, median wages, and median household income measure different constructs and populations. Price parity is a relative geographical price measure. The housing-cost-burden numerator is restricted to renters with computed burden; education spending and pupil--teacher ratios describe resources rather than achievement; and healthcare coverage costs concern employer-sponsored insurance rather than all medical care. State aggregates cannot be used to infer the circumstances of every household.
+
+\section{Reference list}
+The entries below are rendered from the repository's existing \path{docs/references.bib} using \texttt{biblatex} in APA style. The bibliographic file has not been rewritten, so its original dates, citation identifiers, and URL fields remain the source of truth.
+\printbibliography[heading=none]
+
+\end{document}

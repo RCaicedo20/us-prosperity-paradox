@@ -1,0 +1,112 @@
+% Shared report identity for The Prosperity Paradox
+% Load once in the preamble of each document with \input{../report_style.tex}
+% (from docs/*/) or \input{../../docs/report_style.tex} (from reports/final_report/).
+% Compilation: pdflatex -> biber -> pdflatex -> pdflatex.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[american]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=25mm,right=25mm,headheight=23pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa,sorting=nyt,maxcitenames=2,uniquename=false]{biblatex}
+
+\definecolor{ProsperityNavy}{HTML}{182D40}
+\definecolor{ProsperityTeal}{HTML}{087F87}
+\definecolor{ProsperityGold}{HTML}{D19B44}
+\definecolor{ProsperityGrey}{HTML}{667584}
+\definecolor{ProsperityPale}{HTML}{ECF4F4}
+\definecolor{ProsperityRule}{HTML}{DAE3E7}
+\color{ProsperityNavy}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ProsperityTeal,
+  citecolor=ProsperityTeal,
+  urlcolor=ProsperityTeal,
+  pdftitle={The Prosperity Paradox},
+  pdfauthor={SEAMIC Visualization Project}
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{3pt}
+\def\UrlBreaks{\do\-\do\_\do\.\do\/}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.35em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ProsperityNavy}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ProsperityTeal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{19pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ProsperityGrey}THE PROSPERITY PARADOX}
+\fancyhead[R]{\footnotesize\sffamily\color{ProsperityGrey}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{ProsperityGrey}SEAMIC \textbullet{} UPV \textbullet{} 2026--2027}
+\fancyfoot[R]{\footnotesize\sffamily\color{ProsperityGrey}\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ProsperityRule}\leaders\hrule height \headrulewidth\hfill}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{ProjectNote}[1][]{enhanced,colback=ProsperityPale,colframe=ProsperityPale,
+  boxrule=0pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  borderline west={2pt}{0pt}{ProsperityTeal},#1}
+
+% Five parameters: document title, document subtitle, document code,
+% study year / period, prepared date. Reuse unchanged in other .tex reports.
+\newcommand{\ProsperityCover}[5]{%
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ProsperityNavy] (current page.north west) rectangle ([yshift=-8.5mm]current page.north east);
+  \fill[ProsperityTeal] ([yshift=-8.5mm]current page.north west) rectangle ([yshift=-11.2mm]current page.north east);
+  \fill[ProsperityPale] ([xshift=-57mm,yshift=0mm]current page.north east) rectangle ([xshift=0mm,yshift=-11.2mm]current page.north east);
+  % Abstract analytical bars: a recurring visual signature across reports.
+  \begin{scope}[shift={([xshift=-73mm,yshift=-66mm]current page.north east)}]
+    \fill[ProsperityPale,rounded corners=3mm] (0,-39mm) rectangle (50mm,2mm);
+    \draw[ProsperityRule,line width=0.6pt] (7mm,-32mm)--(43mm,-32mm);
+    \fill[ProsperityTeal!55] (10mm,-32mm) rectangle (17mm,-17mm);
+    \fill[ProsperityTeal!80] (21mm,-32mm) rectangle (28mm,-9mm);
+    \fill[ProsperityNavy] (32mm,-32mm) rectangle (39mm,-4mm);
+    \draw[ProsperityGold,line width=1.7pt] (12mm,-13mm)--(24mm,-6mm)--(35mm,0mm);
+  \end{scope}
+\end{tikzpicture}
+\vspace*{13mm}
+{\sffamily\small\bfseries\color{ProsperityTeal} UNIVERSITAT POLIT\`ECNICA DE VAL\`ENCIA \quad/\quad SEAMIC}\par
+{\sffamily\small\color{ProsperityGrey} Visualization \textbullet{} Academic Year 2026--2027}\par
+\vspace{36mm}
+{\sffamily\large\bfseries\color{ProsperityTeal} THE PROSPERITY PARADOX}\par
+\vspace{10mm}
+{\sffamily\fontsize{30}{35}\selectfont\bfseries\color{ProsperityNavy} #1\par}
+\vspace{6mm}
+{\sffamily\large\color{ProsperityGrey} #2\par}
+\vspace{10mm}
+{\color{ProsperityGold}\rule{29mm}{2.4pt}}\par
+\vfill
+\begin{tabularx}{\textwidth}{@{}P{35mm}Y@{}}
+\sffamily\footnotesize\color{ProsperityGrey} DOCUMENT ID & \sffamily\small\bfseries #3 \\
+\sffamily\footnotesize\color{ProsperityGrey} REFERENCE PERIOD & \sffamily\small #4 \\
+\sffamily\footnotesize\color{ProsperityGrey} PREPARED & \sffamily\small #5 \\
+\sffamily\footnotesize\color{ProsperityGrey} PROJECT & \sffamily\small Do America's Most Productive States Offer Better Living Standards? \\
+\end{tabularx}
+\vspace{10mm}
+{\color{ProsperityRule}\rule{\textwidth}{0.6pt}}\par
+{\sffamily\footnotesize\color{ProsperityGrey} Research documentation \quad | \quad Reproducible sources, definitions and decisions}
+\end{titlepage}
+\clearpage
+}

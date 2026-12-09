@@ -1,29 +1,78 @@
-# Python environment
+# ==========================================
+# Python
+# ==========================================
+
 .venv/
 __pycache__/
 *.py[cod]
 
-# Test and lint caches
+# Testing and linting
 .pytest_cache/
 .ruff_cache/
 .coverage
+htmlcov/
 
-# Environment variables and credentials
+# ==========================================
+# Credentials and environment configuration
+# ==========================================
+
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
-# Raw and processed datasets
-data/raw/*
+# ==========================================
+# Data
+# ==========================================
+
+# Original datasets: local only
+data/raw/**
 !data/raw/.gitkeep
 
-data/processed/*
+# Processed datasets: ignored by default
+data/processed/**
 !data/processed/.gitkeep
 
+# ==========================================
 # Jupyter
+# ==========================================
+
 .ipynb_checkpoints/
 
-# OS files
+# ==========================================
+# VS Code
+# ==========================================
+
+.vscode/
+
+# ==========================================
+# LaTeX
+# ==========================================
+
+# Build directories
+**/build/
+
+# Auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# ==========================================
+# Operating system
+# ==========================================
+
 .DS_Store
 Thumbs.db
