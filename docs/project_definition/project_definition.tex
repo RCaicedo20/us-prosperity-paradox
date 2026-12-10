@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+
+% Compile from docs/project_definition/:
+% latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build project_definition.tex
+% Shared visual identity, maintained in docs/report_style.tex.
+\input{../report_style.tex}
+\usetikzlibrary{positioning}
+\addbibresource{../references.bib}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\ProsperityCover
+  {Project Definition}
+  {Research purpose, questions, scope, and conceptual framework}
+  {PD--01 \textbullet{} Research design}
+  {2024-centered cross-sectional study}
+  {10 December 2026}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Project overview}
+\emph{The Prosperity Paradox} began with a personal question: \emph{Where might I want to live in the future, and what would make a place genuinely good to live in?} Exploring that question led to a broader concern. Places with strong economies and high incomes are often assumed to offer better lives, but economic wealth alone may not indicate whether ordinary residents can afford basic necessities and access essential services.
+
+This university visualization project is an opportunity to examine that assumption using empirical evidence. The study focuses on the \textbf{50 U.S. states} and asks whether economic prosperity is associated with more favorable material living conditions. It connects three analytical dimensions: \textbf{economic prosperity}, \textbf{affordability}, and \textbf{decent living standards (DLS)-informed indicators}.
+
+Rather than relying on a state's economic reputation or declaring that high GDP guarantees a better life, the project will compare measurable conditions and communicate the findings through a narrative, interactive Streamlit dashboard.
+
+\begin{ProjectNote}
+\textbf{Central distinction.} GDP per capita is the study's \emph{primary operational indicator of state economic prosperity}. It measures economic output per resident; it does not measure typical household income, individual purchasing power, or the fulfillment of basic needs. Labor productivity, wages, and household income provide useful context, but they are not interchangeable with GDP per capita.
+\end{ProjectNote}
+
+\section{Central research question}
+\begin{ProjectNote}
+\centering
+{\large\sffamily\bfseries Do America's Most Prosperous States Offer Better Living Standards?}
+\end{ProjectNote}
+
+The intuition behind the question is straightforward: economically richer states may have more resources and offer higher earnings. Nevertheless, higher prices, housing costs, unequal income distribution, or barriers to basic services may reduce the material advantages available to residents. The project tests the general association instead of assuming it holds.
+
+Here, \emph{better living standards} refers to the selected, observable \textbf{material and economic conditions} described in Section~\ref{sec:conceptual}; it does not mean subjective happiness or a complete evaluation of every aspect of life in a state.
+
+\section{Research objectives}
+\textbf{Primary objective.} Determine whether greater state-level economic prosperity, principally represented by GDP per capita, is associated with more favorable affordability and material living-standard indicators in the United States.
+
+\textbf{Specific objectives}
+\begin{enumerate}
+  \item Compare the 50 states on a common 2024-centered economic baseline, distinguishing GDP per capita from wages and household income.
+  \item Evaluate whether differences in nominal economic resources are maintained once regional price levels and housing affordability are considered.
+  \item Compare selected living-standard dimensions related to education, healthcare affordability and coverage, food security, and income distribution.
+  \item Identify states whose material indicators appear stronger or weaker than their level of economic prosperity might suggest.
+  \item Produce an \textbf{exploratory top-five shortlist} of states under a transparent, explicitly defined set of material living-standard criteria, accompanied by the underlying indicators and limitations.
+  \item Communicate the evidence through reproducible analysis and an interactive dashboard accessible to a non-specialist audience.
+\end{enumerate}
+
+\begin{ProjectNote}
+\textbf{About the top five.} The intended shortlist will be a \emph{conditional comparison under the project's selected indicators}, not an objective ranking of the five best states for every individual or family. Any composite ranking must later specify its normalization, direction, weighting, treatment of missing data, and sensitivity to alternative choices. These decisions belong in the methodology after exploratory analysis.
+\end{ProjectNote}
+
+\section{Research hypotheses}
+\textbf{Main hypothesis (H1).} States with higher levels of economic prosperity tend to exhibit better material living-standard indicators.
+
+\textbf{Null hypothesis (H0).} There is no positive association between economic prosperity and the selected material living-standard indicators across U.S. states.
+
+These are \textbf{directional research hypotheses}, not findings. Indicators will need to be consistently oriented (for example, lower food insecurity and lower housing-cost burden represent more favorable conditions) before any formal hypothesis test is specified. The chosen statistical test, assumptions, and significance criteria will be documented later in \texttt{methodology.tex}.
+
+No additional confirmatory hypotheses are required at this stage. Relationships such as education spending versus performance can be explored as supporting questions without presenting them as predetermined results.
+
+\section{Research scope}
+\begin{tabularx}{\textwidth}{@{}P{37mm}Y@{}}
+\toprule
+\rowcolor{ProsperityPale}\textbf{Dimension} & \textbf{Definition} \\
+\midrule
+Geography & The 50 U.S. states; Washington, D.C., U.S. territories, and the national aggregate are excluded from the main comparison. \\
+Primary year & 2024. The design is cross-sectional, with one state-level analytical record per state after integration. \\
+Unit of analysis & U.S. state, not individual persons, households, counties, or cities. \\
+Population context & Worker wage estimates, household surveys, school-system metrics, and healthcare measures may cover different populations; their denominators will be preserved and explained. \\
+Output & A narrative Streamlit dashboard, reproducible research code, technical documentation, a course report, and a presentation. \\
+\bottomrule
+\end{tabularx}
+
+Not all supporting sources follow the same calendar convention. Public-school finances use \textbf{fiscal year 2024}; staffing refers to \textbf{school year 2023--24}; and USDA state food insecurity uses pooled estimates for \textbf{2022--2024} \parencite{usda_food_insecurity_2024,census_school_spending_2024,nces_school_staffing_2024}. These are components of a \emph{2024-centered} snapshot, not observations with identical reference periods. The data-sources report records these distinctions.
+
+Historical trends or forecasts are \textbf{outside the core scope}. They may be considered later only if the initial deliverables are complete and the data support a genuinely comparable time series.
+
+\section{Conceptual framework}\label{sec:conceptual}
+The study uses three connected domains. They describe different constructs and should not be collapsed into a single measure without explicit methodological justification.
+
+\subsection{Economic prosperity}
+This domain describes the economic resources generated by a state. \textbf{GDP per capita} is the principal prosperity indicator, calculated from state GDP and population. Median hourly wages, median household income, and available labor-productivity information provide complementary context \parencite{bea_gdp_2024,bea_population_2024,bls_wages_2024,census_income_2024,bls_productivity_2024}.
+
+\subsection{Affordability}
+Affordability asks how far nominal earnings and household resources can go, and whether housing costs create financial pressure. The intended evidence includes \textbf{regional price parities}, \textbf{median gross rent}, \textbf{renter household income}, and \textbf{renter housing-cost burden} \parencite{bea_rpp_2024,census_gross_rent_2024,census_renter_income_2024,census_housing_burden_2024}. A higher nominal wage does not necessarily translate into higher purchasing power in a higher-price location.
+
+\subsection{Decent living standards}
+Rao and Min's \emph{Decent Living Standards: Material Prerequisites for Human Wellbeing} provides the conceptual starting point for examining whether essential material conditions are available, rather than treating income as a complete description of well-being \parencite{rao_min_dls_2018}.
+
+This project does \textbf{not} claim to reproduce the full DLS framework or its quantitative sufficiency thresholds. Instead, it uses selected \textbf{DLS-informed, state-level proxies} that are feasible with available data:
+\begin{itemize}
+  \item \textbf{Education:} public spending per pupil, pupil--teacher ratio, and Grade 8 reading and mathematics outcomes.
+  \item \textbf{Healthcare:} uninsured population rate and financial burden of employer-sponsored insurance coverage.
+  \item \textbf{Nutrition:} household food-insecurity prevalence.
+  \item \textbf{Distribution:} household income inequality (Gini index), to contextualize whether prosperity is broadly shared.
+  \item \textbf{Housing:} affordability indicators already retained in the affordability domain; the same source measure should not be double-counted merely because it informs two dimensions.
+\end{itemize}
+
+Education resources and outcomes are distinct. Greater spending does not automatically imply better learning; insurance coverage and medical affordability do not measure healthcare quality; and the Gini coefficient is a distributional measure, not a direct DLS sufficiency threshold. Any education or healthcare composite will be \textbf{project-defined}, not an official DLS score, and its construction remains a methodology decision.
+
+\section{Research framework}
+The following sequence provides a \emph{narrative structure for the investigation}, not a claim of causation or a finalized computational pipeline.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\tikzset{
+  phase/.style={draw=ProsperityRule,fill=ProsperityPale,rounded corners=2mm,
+     text width=0.84\textwidth,align=left,inner xsep=10pt,inner ysep=7pt},
+  connect/.style={->,line width=1.1pt,draw=ProsperityTeal}
+}
+\node[phase] (a) {\textcolor{ProsperityTeal}{\sffamily\bfseries 01 / ECONOMIC PROSPERITY}\\[2pt]
+\textbf{Which states generate more output per resident?}\\
+\footnotesize GDP per capita, wages, household income, productivity context.};
+\node[phase,below=of a] (b) {\textcolor{ProsperityTeal}{\sffamily\bfseries 02 / AFFORDABILITY}\\[2pt]
+\textbf{Does higher economic prosperity translate into stronger purchasing power?}\\
+\footnotesize Regional prices, rental costs, and housing-cost burden.};
+\node[phase,below=of b] (c) {\textcolor{ProsperityTeal}{\sffamily\bfseries 03 / DECENT LIVING STANDARDS}\\[2pt]
+\textbf{Do essential material conditions appear more favorable?}\\
+\footnotesize Education, healthcare, food insecurity, inequality, housing.};
+\node[phase,below=of c,fill=white,draw=ProsperityTeal] (d) {\textcolor{ProsperityTeal}{\sffamily\bfseries 04 / THE PROSPERITY PARADOX}\\[2pt]
+\textbf{Does the evidence support the main hypothesis?}\\
+\footnotesize Compare patterns, discrepancies, robustness, and conditional top-five results.};
+\draw[connect] (a.south) -- (b.north);
+\draw[connect] (b.south) -- (c.north);
+\draw[connect] (c.south) -- (d.north);
+\end{tikzpicture}
+\end{center}
+
+The analytical data will be organized into \textbf{three domain-specific tables}---economic prosperity, affordability, and DLS-informed conditions---then joined by a validated state identifier for the 2024-centered state comparison. Data cleaning, indicator construction, normalization, weighting, and statistical procedures will be specified after exploration in the separate methodology document.
+
+\section{Expected contribution}
+\textbf{For the public.} The dashboard will provide a transparent way to explore trade-offs among state economic prosperity, the cost of living, and selected material conditions. It may help individuals, including people exploring where they could live in the future, identify questions worth investigating further. It is not personalized relocation advice.
+
+\textbf{For public discussion and policy analysis.} The project may make visible mismatches between strong economic output and less favorable affordability or service-related indicators. Such patterns can indicate where closer investigation may be useful; they do not, on their own, establish a specific policy cause or intervention.
+
+\textbf{For academic and engineering practice.} The work will demonstrate reproducible data integration, defensible indicator choices, clearly communicated statistical limitations, and an interactive narrative built from real public datasets. The resulting analysis should make it possible to inspect \emph{why} a state scores well or poorly on a chosen dimension rather than relying only on an opaque rank.
+
+\section{Limitations and boundaries}
+\begin{itemize}
+  \item \textbf{Partial DLS coverage.} The full DLS framework is broader than the available state-level measures. Selected indicators are proxies, not evidence that every DLS threshold has or has not been achieved.
+  \item \textbf{Healthcare and education measurement.} Insurance coverage, affordability, school funding, staffing, and test performance illuminate parts of access and outcomes, but none alone directly measures comprehensive healthcare or education quality.
+  \item \textbf{Living-wage benchmark omitted.} A more detailed household-specific basic-needs affordability comparison using MIT Living Wage data was considered but is not part of the current design because of the project's time constraints and pending data-access process. \emph{No request denial is implied.}
+  \item \textbf{Different data populations and periods.} Wages, income, prices, health coverage, schooling, and food insecurity have different populations, denominators, and in some cases overlapping rather than identical reference years.
+  \item \textbf{State averages obscure differences.} Income distributions, urban/rural conditions, and household circumstances vary substantially within each state. State-level associations cannot be generalized to every resident (ecological inference limitation).
+  \item \textbf{No causal identification.} A single 2024-centered cross-section can reveal associations and contrasts but cannot establish that higher GDP per capita \emph{causes} better living standards.
+  \item \textbf{Composite and ranking dependence.} A top-five shortlist will depend on the selected indicators and later scoring choices. These must be transparent and, where possible, tested for sensitivity; the ranking is not a universal definition of the best place to live.
+  \item \textbf{Incomplete concept of quality of life.} This study deliberately focuses on material living conditions and affordability. It does not evaluate subjective happiness or every environmental, cultural, social, or personal factor affecting life decisions.
+\end{itemize}
+
+\begin{ProjectNote}
+\textbf{Research status.} The project definition records intended questions, scope, and measurement domains. No state-level results, composite weights, inferential findings, or final ranking are claimed in this document. Those will be developed only after inspecting and validating the downloaded datasets.
+\end{ProjectNote}
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\printbibliography[heading=none]
+
+\end{document}
