@@ -6,10 +6,60 @@ import pandas as pd
 
 YEAR = 2024
 STATE_FIPS = frozenset(
-    "01 02 04 05 06 08 09 10 12 13 15 16 17 18 19 20 21 22 23 24 "
-    "25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 "
-    "44 45 46 47 48 49 50 51 53 54 55 56".split()
+    [
+        "01",
+        "02",
+        "04",
+        "05",
+        "06",
+        "08",
+        "09",
+        "10",
+        "12",
+        "13",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "53",
+        "54",
+        "55",
+        "56",
+    ]
 )
+
 
 def require_50_states(df: pd.DataFrame, source: str) -> None:
     """Reject missing, duplicated, or unexpected state FIPS values."""
@@ -17,9 +67,12 @@ def require_50_states(df: pd.DataFrame, source: str) -> None:
     if len(codes) != 50 or set(codes) != STATE_FIPS:
         missing = sorted(STATE_FIPS - set(codes))
         extra = sorted(set(codes) - STATE_FIPS)
-        raise ValueError(f"{source}: invalid state coverage; missing={missing}, extra={extra}")
+        raise ValueError(
+            f"{source}: invalid state coverage; missing={missing}, extra={extra}"
+        )
     if df["state_fips"].duplicated().any():
         raise ValueError(f"{source}: duplicated state FIPS codes")
+
 
 def load_bea_metric(path: Path, column_name: str) -> pd.DataFrame:
     """Read a BEA one-year export (SAGDP1 or SAINC1)."""
@@ -33,6 +86,7 @@ def load_bea_metric(path: Path, column_name: str) -> pd.DataFrame:
         df[column_name] = df[column_name].astype("int64")
     require_50_states(df, path.name)
     return df
+
 
 def load_wages(path: Path) -> pd.DataFrame:
     """Return May 2024 BLS all-occupations median hourly wages by state."""
@@ -50,20 +104,24 @@ def load_wages(path: Path) -> pd.DataFrame:
         & df["NAICS"].eq("000000")
         & df["OCC_CODE"].eq("00-0000")
     ].copy()
-    df = df.rename(columns={
-        "AREA": "state_fips",
-        "AREA_TITLE": "state_name",
-        "H_MEDIAN": "median_hourly_wage_usd",
-    })[["state_fips", "state_name", "median_hourly_wage_usd"]]
+    df = df.rename(
+        columns={
+            "AREA": "state_fips",
+            "AREA_TITLE": "state_name",
+            "H_MEDIAN": "median_hourly_wage_usd",
+        }
+    )[["state_fips", "state_name", "median_hourly_wage_usd"]]
     df["median_hourly_wage_usd"] = pd.to_numeric(
         df["median_hourly_wage_usd"], errors="raise"
     )
     require_50_states(df, path.name)
     return df
 
+
 def state_name_lookup(wages: pd.DataFrame) -> pd.DataFrame:
     """Produce a single state-name-to-FIPS mapping from BLS wage rows."""
     return wages[["state_name", "state_fips"]].copy()
+
 
 def load_household_income(path: Path, state_lookup: pd.DataFrame) -> pd.DataFrame:
     """Reshape the wide ACS B19013 export into one row per state."""
@@ -81,11 +139,13 @@ def load_household_income(path: Path, state_lookup: pd.DataFrame) -> pd.DataFram
             raise ValueError(f"B19013: missing margin-of-error field: {moe_name}")
         estimate = wide.at[0, name].replace(",", "")
         moe = wide.at[0, moe_name].replace(",", "").replace("±", "")
-        records.append({
-            "state_name": state_name,
-            "median_household_income_usd": estimate,
-            "household_income_moe_usd": moe,
-        })
+        records.append(
+            {
+                "state_name": state_name,
+                "median_household_income_usd": estimate,
+                "household_income_moe_usd": moe,
+            }
+        )
 
     df = pd.DataFrame(records)
     for column in ("median_household_income_usd", "household_income_moe_usd"):
@@ -93,6 +153,7 @@ def load_household_income(path: Path, state_lookup: pd.DataFrame) -> pd.DataFram
     df = state_lookup.merge(df, on="state_name", how="left", validate="one_to_one")
     require_50_states(df, path.name)
     return df.drop(columns="state_name")
+
 
 def load_productivity(path: Path, state_lookup: pd.DataFrame) -> pd.DataFrame:
     """Read BLS private-nonfarm labor-productivity growth (2024 vs 2023)."""
@@ -106,13 +167,16 @@ def load_productivity(path: Path, state_lookup: pd.DataFrame) -> pd.DataFrame:
     ].rename(columns={"Area": "state_name", "Value": "productivity_growth_pct"})
     df = state_lookup.merge(
         df[["state_name", "productivity_growth_pct"]],
-        on="state_name", how="left", validate="one_to_one",
+        on="state_name",
+        how="left",
+        validate="one_to_one",
     )
     df["productivity_growth_pct"] = pd.to_numeric(
         df["productivity_growth_pct"], errors="raise"
     )
     require_50_states(df, path.name)
     return df.drop(columns="state_name")
+
 
 def validate_economic_dataset(df: pd.DataFrame) -> None:
     """Check join coverage and basic economic data invariants."""
@@ -122,8 +186,11 @@ def validate_economic_dataset(df: pd.DataFrame) -> None:
     if not df["year"].eq(YEAR).all():
         raise ValueError("Unexpected years")
     positive = (
-        "gdp_usd", "population", "gdp_per_capita_usd",
-        "median_hourly_wage_usd", "median_household_income_usd",
+        "gdp_usd",
+        "population",
+        "gdp_per_capita_usd",
+        "median_hourly_wage_usd",
+        "median_household_income_usd",
     )
     for column in positive:
         if not df[column].gt(0).all():
@@ -152,12 +219,24 @@ def build_economic_dataset(raw_dir: Path) -> pd.DataFrame:
     df["gdp_usd"] = df["gdp_million_usd"] * 1_000_000
     df["gdp_per_capita_usd"] = df["gdp_usd"] / df["population"]
     df["year"] = YEAR
-    df = df[[
-        "state_fips", "state_name", "year", "gdp_usd", "population",
-        "gdp_per_capita_usd", "median_hourly_wage_usd",
-        "median_household_income_usd", "household_income_moe_usd",
-        "productivity_growth_pct",
-    ]].sort_values("state_fips").reset_index(drop=True)
+    df = (
+        df[
+            [
+                "state_fips",
+                "state_name",
+                "year",
+                "gdp_usd",
+                "population",
+                "gdp_per_capita_usd",
+                "median_hourly_wage_usd",
+                "median_household_income_usd",
+                "household_income_moe_usd",
+                "productivity_growth_pct",
+            ]
+        ]
+        .sort_values("state_fips")
+        .reset_index(drop=True)
+    )
     validate_economic_dataset(df)
     return df
 
