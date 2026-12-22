@@ -27,9 +27,7 @@ def rent_burden_csv(tmp_path: Path) -> Path:
         "Not computed": 100,
     }
 
-    records = [
-        {"Label (Grouping)": label} for label in counts
-    ]
+    records = [{"Label (Grouping)": label} for label in counts]
     df = pd.DataFrame(records)
 
     for index in range(50):

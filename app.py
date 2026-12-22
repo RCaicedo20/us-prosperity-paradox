@@ -8,10 +8,7 @@ st.set_page_config(
 
 st.title("The Prosperity Paradox")
 
-st.subheader(
-    "Economic Growth, Wages and Purchasing Power"
-    "Across US States"
-)
+st.subheader("Economic Growth, Wages and Purchasing PowerAcross US States")
 
 st.markdown(
     """
@@ -26,12 +23,6 @@ st.markdown(
 
 st.divider()
 
-st.info(
-    "Project initialization complete. "
-    "Dataset collection and analysis are pending."
-)
+st.info("Project initialization complete. Dataset collection and analysis are pending.")
 
-st.caption(
-    "SEAMIC · Visualization Final Project · "
-    "Universitat Politècnica de València"
-)
+st.caption("SEAMIC · Visualization Final Project · Universitat Politècnica de València")
