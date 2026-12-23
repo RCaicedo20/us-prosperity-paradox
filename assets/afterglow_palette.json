@@ -1,0 +1,76 @@
+{
+  "name": "The Prosperity Paradox — Afterglow",
+  "version": "1.0.0",
+  "foundations": {
+    "obsidian": "#0A0C09",
+    "charcoal": "#1B1F1A",
+    "deep_olive": "#2D3F0E",
+    "electric_moss": "#8CB31D"
+  },
+  "domains": {
+    "dark": {
+      "economic_prosperity": "#8CB31D",
+      "affordability": "#DC7859",
+      "dls": "#A297CE"
+    },
+    "light": {
+      "economic_prosperity": "#526F12",
+      "affordability": "#A94B30",
+      "dls": "#65529A"
+    }
+  },
+  "surface": {
+    "dark": {
+      "background": "#0A0C09",
+      "card": "#1B1F1A",
+      "elevated": "#252B23",
+      "border": "#394631",
+      "grid": "#354030",
+      "text": "#F2F4EC",
+      "text_secondary": "#BAC4B1",
+      "point_neutral": "#AEB8A9",
+      "point_outline": "#F2F4EC"
+    },
+    "light": {
+      "background": "#F5F5EF",
+      "card": "#FFFFFF",
+      "elevated": "#EEF2E8",
+      "border": "#CAD3C3",
+      "grid": "#DDE3D7",
+      "text": "#0A0C09",
+      "text_secondary": "#4D5848",
+      "point_neutral": "#75816F",
+      "point_outline": "#0A0C09"
+    }
+  },
+  "functional": {
+    "unknown": "#798477",
+    "positive": "#9AC78E",
+    "caution": "#E3B66F",
+    "negative": "#DB796F",
+    "focus_dark": "#F2F4EC",
+    "focus_light": "#0A0C09",
+    "annotation_dark": "#DCE9C0",
+    "annotation_light": "#2D3F0E"
+  },
+  "categorical": {
+    "dark": ["#8CB31D", "#DC7859", "#A297CE", "#DCC07C", "#84BCAE", "#D48DAA", "#90B0D5"],
+    "light": ["#526F12", "#A94B30", "#65529A", "#916B20", "#397969", "#9B4165", "#466C9E"]
+  },
+  "sequential": {
+    "dark": {
+      "economic_prosperity": ["#29370F", "#354815", "#455E1A", "#58751A", "#73921D", "#8CB31D", "#A3C646", "#BBD76C", "#D3E5A0", "#ECF4D6"],
+      "affordability": ["#482720", "#613328", "#7F4030", "#A0503B", "#C16346", "#DC7859", "#E89378", "#F0AD98", "#F6CCBE", "#FBE9E2"],
+      "dls": ["#292238", "#3B3150", "#50416E", "#6B558E", "#8874B3", "#A297CE", "#B5A9DA", "#C9BFE4", "#DED7EF", "#F1EDF9"]
+    },
+    "light": {
+      "economic_prosperity": ["#F0F6DC", "#E2EDBA", "#CBDF91", "#AFC96C", "#93B343", "#789827", "#648022", "#526F12", "#3F5711", "#2D3F0E"],
+      "affordability": ["#FFF0E8", "#FADBCD", "#F2BDAB", "#E99D84", "#DC7859", "#C86143", "#B34D34", "#963F2A", "#793425", "#5A291F"],
+      "dls": ["#F4F1FA", "#E4DCF4", "#D0C3EB", "#B7A8DB", "#A297CE", "#8778B8", "#7765AA", "#65529A", "#4D3D7B", "#352A5B"]
+    }
+  },
+  "diverging_correlation": {
+    "dark": ["#636FA3", "#7985B4", "#A0AAC9", "#C0C7DB", "#E3E5EB", "#EDE6DF", "#EDC4B0", "#E6A285", "#D98163", "#B85D43"],
+    "light": ["#42568C", "#6474A4", "#97A2C7", "#CBD0E3", "#F2F0EE", "#F7EFE9", "#E8BFAE", "#D99478", "#B9684C", "#913F2D"]
+  }
+}

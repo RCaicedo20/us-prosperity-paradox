@@ -1,6 +1,26 @@
 [theme]
-base = "light"
-primaryColor = "#15616D"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6F8"
-textColor = "#172B3A"
+base = "dark"
+primaryColor = "#8CB31D"
+backgroundColor = "#0A0C09"
+secondaryBackgroundColor = "#1B1F1A"
+textColor = "#F2F4EC"
+borderColor = "#394631"
+font = "sans serif"
+
+# Domain series first, then additional distinct categorical hues.
+chartCategoricalColors = [
+  "#8CB31D", "#DC7859", "#A297CE", "#DCC07C",
+  "#84BCAE", "#D48DAA", "#90B0D5"
+]
+
+# Sequential series: economic prosperity. Override per chart for affordability and DLS.
+chartSequentialColors = [
+  "#29370F", "#354815", "#455E1A", "#58751A", "#73921D",
+  "#8CB31D", "#A3C646", "#BBD76C", "#D3E5A0", "#ECF4D6"
+]
+
+# Correlation / neutral diverging series: negative -> neutral -> positive.
+chartDivergingColors = [
+  "#636FA3", "#7985B4", "#A0AAC9", "#C0C7DB", "#E3E5EB",
+  "#EDE6DF", "#EDC4B0", "#E6A285", "#D98163", "#B85D43"
+]

@@ -24,12 +24,39 @@
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa,sorting=nyt,maxcitenames=2,uniquename=false]{biblatex}
 
-\definecolor{ProsperityNavy}{HTML}{182D40}
-\definecolor{ProsperityTeal}{HTML}{087F87}
-\definecolor{ProsperityGold}{HTML}{D19B44}
-\definecolor{ProsperityGrey}{HTML}{667584}
-\definecolor{ProsperityPale}{HTML}{ECF4F4}
-\definecolor{ProsperityRule}{HTML}{DAE3E7}
+% AFTERGLOW / visual identity v1.0 -- canonical values: assets/afterglow_palette.json
+% Four original foundation colors are preserved exactly.
+\definecolor{AfterglowObsidian}{HTML}{0A0C09}
+\definecolor{AfterglowCharcoal}{HTML}{1B1F1A}
+\definecolor{AfterglowDeepOlive}{HTML}{2D3F0E}
+\definecolor{AfterglowMoss}{HTML}{8CB31D}
+\definecolor{AfterglowCoral}{HTML}{DC7859}
+\definecolor{AfterglowLavender}{HTML}{A297CE}
+
+% Dark variants for readable labels and plots on white paper.
+\definecolor{AfterglowMossPrint}{HTML}{526F12}
+\definecolor{AfterglowCoralPrint}{HTML}{A94B30}
+\definecolor{AfterglowLavenderPrint}{HTML}{65529A}
+\definecolor{AfterglowPaper}{HTML}{F5F5EF}
+\definecolor{AfterglowLightCard}{HTML}{FFFFFF}
+\definecolor{AfterglowSoftPanel}{HTML}{EEF2E8}
+\definecolor{AfterglowLightBorder}{HTML}{CAD3C3}
+\definecolor{AfterglowLightMuted}{HTML}{4D5848}
+
+% Semantic aliases for labels on white report pages; full bright hues stay
+% available as AfterglowMoss, AfterglowCoral, and AfterglowLavender.
+\colorlet{AfterglowProsperity}{AfterglowMossPrint}
+\colorlet{AfterglowAffordability}{AfterglowCoralPrint}
+\colorlet{AfterglowDLS}{AfterglowLavenderPrint}
+
+% Backward compatibility: older documents use these six names.
+% Keeping these aliases prevents existing report sources from breaking.
+\colorlet{ProsperityNavy}{AfterglowObsidian}
+\colorlet{ProsperityTeal}{AfterglowDeepOlive}
+\colorlet{ProsperityGold}{AfterglowCoral}
+\colorlet{ProsperityGrey}{AfterglowLightMuted}
+\colorlet{ProsperityPale}{AfterglowSoftPanel}
+\colorlet{ProsperityRule}{AfterglowLightBorder}
 \color{ProsperityNavy}
 \hypersetup{
   colorlinks=true,
@@ -74,16 +101,17 @@
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[ProsperityNavy] (current page.north west) rectangle ([yshift=-8.5mm]current page.north east);
-  \fill[ProsperityTeal] ([yshift=-8.5mm]current page.north west) rectangle ([yshift=-11.2mm]current page.north east);
-  \fill[ProsperityPale] ([xshift=-57mm,yshift=0mm]current page.north east) rectangle ([xshift=0mm,yshift=-11.2mm]current page.north east);
-  % Abstract analytical bars: a recurring visual signature across reports.
+  \fill[AfterglowMoss] ([yshift=-8.5mm]current page.north west) rectangle ([yshift=-11.2mm]current page.north east);
+  \fill[AfterglowSoftPanel] ([xshift=-57mm,yshift=0mm]current page.north east) rectangle ([xshift=0mm,yshift=-11.2mm]current page.north east);
+  % Three analytical bars represent prosperity (moss), affordability (coral),
+  % and DLS (lavender); shared across all reports.
   \begin{scope}[shift={([xshift=-73mm,yshift=-66mm]current page.north east)}]
     \fill[ProsperityPale,rounded corners=3mm] (0,-39mm) rectangle (50mm,2mm);
     \draw[ProsperityRule,line width=0.6pt] (7mm,-32mm)--(43mm,-32mm);
-    \fill[ProsperityTeal!55] (10mm,-32mm) rectangle (17mm,-17mm);
-    \fill[ProsperityTeal!80] (21mm,-32mm) rectangle (28mm,-9mm);
-    \fill[ProsperityNavy] (32mm,-32mm) rectangle (39mm,-4mm);
-    \draw[ProsperityGold,line width=1.7pt] (12mm,-13mm)--(24mm,-6mm)--(35mm,0mm);
+    \fill[AfterglowMoss] (10mm,-32mm) rectangle (17mm,-17mm);
+    \fill[AfterglowCoral] (21mm,-32mm) rectangle (28mm,-9mm);
+    \fill[AfterglowLavender] (32mm,-32mm) rectangle (39mm,-4mm);
+    \draw[AfterglowDeepOlive,line width=1.7pt] (12mm,-13mm)--(24mm,-6mm)--(35mm,0mm);
   \end{scope}
 \end{tikzpicture}
 \vspace*{13mm}
@@ -96,7 +124,7 @@
 \vspace{6mm}
 {\sffamily\large\color{ProsperityGrey} #2\par}
 \vspace{10mm}
-{\color{ProsperityGold}\rule{29mm}{2.4pt}}\par
+{\color{AfterglowCoral}\rule{29mm}{2.4pt}}\par
 \vfill
 \begin{tabularx}{\textwidth}{@{}P{35mm}Y@{}}
 \sffamily\footnotesize\color{ProsperityGrey} DOCUMENT ID & \sffamily\small\bfseries #3 \\
